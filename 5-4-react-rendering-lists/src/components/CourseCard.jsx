@@ -6,13 +6,11 @@ export default function CourseCard({ course, index, onMutateCourse }) {
   const [date, setDate] = useState("");
 
   function toggleTask(id) {
-   
+    
   }
-
   function deleteTask(id) {
     
   }
-
   function addTask(e) {
     e.preventDefault();
    
@@ -24,7 +22,13 @@ export default function CourseCard({ course, index, onMutateCourse }) {
         <h2>{course.title}</h2>
  
       </header>
-
+    
+      <ul className="tasks">
+        key={task.id}
+        task={task}
+        onToggle={toggleTask}
+        onDelete={deleteTask}
+      </ul>
     
       <form onSubmit={addTask} className="newTask">
         <input
