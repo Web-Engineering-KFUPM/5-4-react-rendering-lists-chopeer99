@@ -4,13 +4,13 @@ import TaskItem from "./TaskItem";
 export default function CourseCard({ course, index, onMutateCourse }) {
   const [title, setTitle] = useState("");
   const [date, setDate] = useState("");
-  
-  
-  const allTasksDone = course.tasks.length > 0 && course.tasks.every(task => task.isDone);
+
+  // Helper variables for conditional rendering (Task 3, Part A)
   const noTasks = course.tasks.length === 0;
+  const allTasksDone = !noTasks && course.tasks.every(task => task.isDone);
 
 
-  
+  // 📘 TASK 4 — PART A (Anchor): Implement toggle using onMutateCourse + .map()
   function toggleTask(id) {
     onMutateCourse(index, tasks =>
       tasks.map(task =>
@@ -19,30 +19,27 @@ export default function CourseCard({ course, index, onMutateCourse }) {
     );
   }
 
-  
+  // 📘 TASK 4 — PART A (Anchor): Implement delete using onMutateCourse + .filter()
   function deleteTask(id) {
     onMutateCourse(index, tasks => tasks.filter(task => task.id !== id));
   }
 
-  
+  // 📘 TASK 4 — PART A (Anchor): Implement add using onMutateCourse
   function addTask(e) {
     e.preventDefault();
 
-    if (!title || !date) return; 
+    if (!title || !date) return;
     
-    
-    const id = Date.now(); 
-
+    // TODO: create a new task { id, title, dueDate: date, isDone: false }
     const newTask = { 
-      id, 
+      id: Date.now(), 
       title, 
       dueDate: date, 
       isDone: false 
     };
 
+    // TODO: append it to existing tasks and reset inputs
     onMutateCourse(index, tasks => [...tasks, newTask]);
-
-    // Reset form fields
     setTitle("");
     setDate("");
   }
@@ -51,29 +48,35 @@ export default function CourseCard({ course, index, onMutateCourse }) {
     <article className="course card">
       <header className="cardHeader">
         <h2>{course.title}</h2>
-        {/* TASK 3, Part A: "All caught up" badge when all tasks are done */}
+        {/* 🟩 PART A (Anchor): Show "All caught up" badge when ALL tasks are done (logical &&) */}
         {allTasksDone && (
           <span className="badge success">All caught up!</span>
         )}
       </header>
-      
-      {/* TASK 3, Part A: Ternary operator for 'No tasks yet' message vs. task list */}
+
+
+      {/* 🟩 PART A (Anchor): If NO tasks → show message; ELSE → render the list (ternary ?: ) */}
       {noTasks ? (
         <p className="noTasks">No tasks yet. Add your first one below.</p>
       ) : (
-        <ul className="tasks">
-          {/* TASK 2: Render all tasks using .map() */}
-          {course.tasks.map(task => (
-            <TaskItem
-              key={task.id}
-              task={task}
-              onToggle={toggleTask}
-              onDelete={deleteTask}
-            />
-          ))}
-        </ul>
+        <section className="tasksSection">
+          {/* 📘 TASK 2 — Render Tasks for Each Course */}
+          {/* 🔎 Anchor: You’ll write your code right inside this list. */}
+          <ul className="tasks">
+            {/* TODO: course.tasks.map(task => <TaskItem key={task.id} task={task} onToggle={toggleTask} onDelete={deleteTask} />) */}
+            {course.tasks.map(task => (
+              <TaskItem
+                key={task.id}
+                task={task}
+                onToggle={toggleTask}
+                onDelete={deleteTask}
+              />
+            ))}
+          </ul>
+        </section>
       )}
-      
+
+      {/* Add Form (provided) */}
       <form onSubmit={addTask} className="newTask">
         <input
           className="titleField"

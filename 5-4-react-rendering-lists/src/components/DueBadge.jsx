@@ -8,8 +8,15 @@ function daysUntil(dateStr) {
 }
 
 export default function DueBadge({ dueDate }) {
-  
+  // 🟩 PART C (Anchor):
+  // 1) Call daysUntil(dueDate) → const d = ...
   const d = daysUntil(dueDate);
+  
+  // 2) Use a ternary chain to set the label:
+  // d < 0 → "Overdue"
+  // d === 0 → "Due today"
+  // d === 1 → "1 day remaining"
+  // else → `${d} days remaining`
   const label = d < 0
     ? "Overdue"
     : d === 0
@@ -18,7 +25,9 @@ export default function DueBadge({ dueDate }) {
     ? "1 day remaining"
     : `${d} days remaining`;
 
+  // 3) Return <span className="badge"> with extra class:
+  // "danger" if overdue, "warn" if due today
   const className = `badge ${d < 0 ? 'danger' : d === 0 ? 'warn' : ''}`;
- 
+
   return <span className={className}>{label}</span>;
 }
