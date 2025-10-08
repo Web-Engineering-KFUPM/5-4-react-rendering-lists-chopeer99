@@ -4,7 +4,7 @@ import TaskItem from "./TaskItem";
 export default function CourseCard({ course, index, onMutateCourse }) {
   const [title, setTitle] = useState("");
   const [date, setDate] = useState("");
-
+  
   // Helper variables for conditional rendering (Task 3, Part A)
   const noTasks = course.tasks.length === 0;
   const allTasksDone = !noTasks && course.tasks.every(task => task.isDone);
@@ -12,6 +12,7 @@ export default function CourseCard({ course, index, onMutateCourse }) {
 
   // 📘 TASK 4 — PART A (Anchor): Implement toggle using onMutateCourse + .map()
   function toggleTask(id) {
+    // TODO: toggle the task with this id
     onMutateCourse(index, tasks =>
       tasks.map(task =>
         task.id === id ? { ...task, isDone: !task.isDone } : task
@@ -21,6 +22,7 @@ export default function CourseCard({ course, index, onMutateCourse }) {
 
   // 📘 TASK 4 — PART A (Anchor): Implement delete using onMutateCourse + .filter()
   function deleteTask(id) {
+    // TODO: delete the task with this id
     onMutateCourse(index, tasks => tasks.filter(task => task.id !== id));
   }
 

@@ -2,7 +2,7 @@ import DueBadge from "./DueBadge";
 
 export default function TaskItem({ task, onToggle, onDelete }) {
   return (
-    <li className="task">
+    <li className="task" key={task.id}>
       <label className="taskMain">
         {/* 🟩 PART B (Anchor): Checkbox exists; students should wire onToggle(task.id) */}
         <input
