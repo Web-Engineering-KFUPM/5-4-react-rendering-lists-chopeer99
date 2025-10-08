@@ -4,23 +4,25 @@ export default function TaskItem({ task, onToggle, onDelete }) {
   return (
     <li className="task">
       <label className="taskMain">
-        {/* TASK 4, Part B: Checkbox to toggle task */}
+        {/* PART B (Anchor): checkbox exists; students should wire onToggle(task.id) */}
         <input
           type="checkbox"
           checked={task.isDone}
           onChange={() => onToggle(task.id)}
         />
-        <span className={task.isDone ? "done" : ""}>{task.title}</span>
         
-        {/* TASK 3, Part B: Only render DueBadge if task is NOT done */}
+        {/* Task title goes here */}
+        <span className={task.isDone ? "done" : ""}>{task.title}</span>
+
+        {/* PART B (Anchor): Only render <DueBadge /> if task is NOT done (logical &&) */}
         {!task.isDone && <DueBadge dueDate={task.dueDate} />}
       </label>
 
-      {/* TASK 4, Part B: Modified the existing button to call onDelete */}
+      {/* PART B (Anchor): Delete button should call onDelete(task.id) */}
       <button 
         className="ghost" 
         aria-label="Delete task" 
-        onClick={() => onDelete(task.id)} // <-- This is the fix for the autograder issue
+        onClick={() => onDelete(task.id)}
       >
         ✕
       </button>
